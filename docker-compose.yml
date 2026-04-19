@@ -1,0 +1,71 @@
+# =============================================================================
+# 🧠 ENGRAM — Docker Compose Configuration
+# =============================================================================
+# One command to rule them all:
+#   docker-compose up --build
+#
+# This starts:
+#   - Backend (FastAPI) on port 8000
+#   - Frontend (React/Nginx) on port 3000
+#
+# Access the app at: http://localhost:3000
+# API docs at: http://localhost:8000/docs
+# =============================================================================
+
+services:
+  # ===========================================================================
+  # 🔧 Backend — FastAPI + Letta Agent
+  # ===========================================================================
+  # The brain of ENGRAM. Handles post generation, engagement simulation,
+  # training, and all Letta agent interactions.
+  backend:
+    build:
+      context: ./backend           # Build from the backend/ directory
+      dockerfile: Dockerfile       # Using the backend Dockerfile
+    container_name: engram-backend  # Named container for easy reference
+    ports:
+      - "8000:8000"                # Expose FastAPI on port 8000
+    environment:
+      # Pass through all env vars from .env file
+      - LETTA_API_KEY=${LETTA_API_KEY:-}
+      - LETTA_MODEL=${LETTA_MODEL:-openai/gpt-4.1}
+      - LETTA_BASE_URL=${LETTA_BASE_URL:-https://api.letta.com}
+      - DEMO_MODE=${DEMO_MODE:-true}
+    env_file:
+      - .env                       # Load all env vars from .env
+    volumes:
+      # Persist agent memory data between container restarts
+      - engram-data:/app/data
+    restart: unless-stopped        # Auto-restart on crash
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s            # Give the server time to start
+
+  # ===========================================================================
+  # 🎨 Frontend — React Dashboard (served by Nginx)
+  # ===========================================================================
+  # The clean dashboard UI. Built with Vite, served by Nginx in production.
+  frontend:
+    build:
+      context: ./frontend          # Build from the frontend/ directory
+      dockerfile: Dockerfile       # Using the frontend Dockerfile
+      args:
+        # Pass the API URL at build time for Vite to embed
+        - VITE_API_URL=${VITE_API_URL:-http://localhost:8000}
+    container_name: engram-frontend
+    ports:
+      - "3000:3000"                # Expose frontend on port 3000
+    depends_on:
+      backend:
+        condition: service_healthy  # Wait for backend to be healthy
+    restart: unless-stopped
+
+# =============================================================================
+# Named volumes for data persistence
+# =============================================================================
+volumes:
+  engram-data:                     # Persists agent memory across restarts
+    driver: local

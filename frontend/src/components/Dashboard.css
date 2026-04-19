@@ -1,0 +1,276 @@
+/*
+ * =============================================================================
+ * ENGRAM — Dashboard Styles
+ * =============================================================================
+ */
+
+/* --- Dashboard Container --- */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-xl);
+}
+
+/* --- Hero Header --- */
+.dashboard-header {
+  text-align: center;
+  padding: var(--space-xl) 0;
+}
+
+.header-badge {
+  margin-bottom: var(--space-md);
+  display: inline-flex;
+  gap: var(--space-xs);
+}
+
+.dashboard-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-primary);
+}
+
+.dashboard-subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --- Input Section --- */
+.input-section {
+  padding: var(--space-xl);
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.input-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.input-actions {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+/* Generate button — larger, more prominent */
+.generate-btn {
+  padding: var(--space-md) var(--space-2xl);
+  font-size: 1rem;
+}
+
+/* --- Error Banner --- */
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  border-radius: var(--radius-md);
+  color: var(--color-accent-rose);
+  font-size: 0.9rem;
+}
+
+.error-icon {
+  font-size: 1.2rem;
+}
+
+/* --- Results Section --- */
+.results-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Top row: post card + gauge side by side */
+.results-top {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.results-post {
+  min-width: 0; /* Prevent grid blowout */
+}
+
+.results-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-xl) var(--space-lg);
+  position: sticky;
+  top: 80px;
+}
+
+/* Gauge info items */
+.gauge-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.gauge-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.gauge-info-label {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.gauge-info-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* --- Loading State --- */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* --- Training Section --- */
+.training-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.train-btn {
+  padding: var(--space-md) var(--space-2xl);
+  font-size: 1rem;
+}
+
+/* Training results card */
+.training-results {
+  width: 100%;
+}
+
+.training-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: var(--space-lg);
+}
+
+.training-summary {
+  padding: var(--space-md);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-lg);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.insights-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-accent-violet);
+  margin-bottom: var(--space-md);
+}
+
+.insights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.insight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.insight-bullet {
+  color: var(--color-accent-cyan);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.training-cta {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--glass-border);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .results-top {
+    grid-template-columns: 1fr;
+  }
+
+  .results-gauge {
+    position: static;
+    flex-direction: row;
+    padding: var(--space-lg);
+  }
+
+  .gauge-info {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--space-xl);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-title {
+    font-size: 1.8rem;
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .input-actions {
+    flex-direction: column;
+  }
+
+  .generate-btn,
+  .train-btn {
+    width: 100%;
+  }
+}

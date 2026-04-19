@@ -1,0 +1,148 @@
+/*
+ * =============================================================================
+ * ENGRAM — PostCard Styles
+ * =============================================================================
+ */
+
+.post-card {
+  margin-top: var(--space-lg);
+}
+
+/* --- Header --- */
+.post-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.post-platform-badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.platform-icon {
+  font-size: 1.1rem;
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.post-gen-badge {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+}
+
+.post-stage-badge {
+  font-size: 0.8rem;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+}
+
+/* --- Post Content --- */
+.post-content {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-accent-violet);
+}
+
+.post-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-primary);
+  white-space: pre-wrap;        /* Preserve line breaks from the post */
+  word-wrap: break-word;
+}
+
+/* --- Hashtags --- */
+.post-hashtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.hashtag-chip {
+  font-size: 0.8rem;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  cursor: default;
+  transition: all var(--transition-fast);
+}
+
+.hashtag-chip:hover {
+  background: rgba(6, 182, 212, 0.25);
+  transform: translateY(-1px);
+}
+
+/* --- Action Buttons --- */
+.post-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.post-action-btn {
+  font-size: 0.85rem;
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* --- Reasoning Panel --- */
+.post-reasoning {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg);
+  background: rgba(124, 58, 237, 0.05);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  border-radius: var(--radius-md);
+}
+
+.reasoning-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.reasoning-icon {
+  font-size: 1.2rem;
+}
+
+.reasoning-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-accent-violet);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.reasoning-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.reasoning-meta {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(124, 58, 237, 0.1);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}

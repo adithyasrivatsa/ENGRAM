@@ -1,0 +1,23 @@
+# =============================================================================
+# ENGRAM — Backend Python Dependencies
+# =============================================================================
+# Install with: pip install -r requirements.txt
+# =============================================================================
+
+# --- Web Framework ---
+fastapi==0.115.0          # High-performance async web framework
+uvicorn==0.30.0           # ASGI server to run FastAPI
+
+# --- Data Validation ---
+pydantic==2.9.0           # Data validation and serialization (used by FastAPI)
+
+# --- Environment Management ---
+python-dotenv==1.0.0      # Load .env files into os.environ
+
+# --- HTTP Client ---
+httpx==0.27.0             # Modern async HTTP client (for external API calls)
+
+# --- Letta Integration ---
+# The Letta Python SDK for agent management
+# Only needed in LIVE mode (not required for DEMO mode)
+letta-client>=0.1.0       # Letta Cloud API client

@@ -1,0 +1,35 @@
+/*
+ * =============================================================================
+ * ENGRAM — App Shell Styles
+ * =============================================================================
+ * Layout structure for the app shell (navbar + main content area).
+ * =============================================================================
+ */
+
+/* App shell — full viewport height, flex column layout */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content area — below navbar, scrollable, with top padding for navbar */
+.app-main {
+  flex: 1;
+  padding-top: 80px;    /* Account for fixed navbar height */
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+  padding-bottom: var(--space-3xl);
+}
+
+/* Responsive: tighter padding on mobile */
+@media (max-width: 768px) {
+  .app-main {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+    padding-top: 70px;
+  }
+}

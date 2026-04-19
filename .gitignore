@@ -1,0 +1,54 @@
+# =============================================================================
+# 🧠 ENGRAM — Git Ignore
+# =============================================================================
+# Protects secrets, build artifacts, and OS junk from being committed.
+# =============================================================================
+
+# --- Environment files (CRITICAL — never commit API keys!) ---
+.env
+.env.local
+.env.production
+.env.staging
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+.eggs/
+
+# --- Node.js ---
+node_modules/
+frontend/node_modules/
+
+# --- Build artifacts ---
+frontend/dist/
+*.log
+npm-debug.log*
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Docker ---
+*.pid
+
+# --- Agent memory (local demo mode data) ---
+# Comment this out if you want to persist demo memory in git
+backend/data/
+
+# --- OS files ---
+Desktop.ini
+ehthumbs.db

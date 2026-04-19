@@ -1,0 +1,47 @@
+/*
+ * =============================================================================
+ * ENGRAM — PredictionGauge Styles
+ * =============================================================================
+ */
+
+.prediction-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* SVG ring container — positioned relative for center text overlay */
+.gauge-ring {
+  position: relative;
+  width: 128px;
+  height: 128px;
+}
+
+/* Centered score text — absolutely positioned over the SVG */
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gauge-score {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* Label text below the gauge */
+.gauge-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Confidence level text */
+.gauge-confidence {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
